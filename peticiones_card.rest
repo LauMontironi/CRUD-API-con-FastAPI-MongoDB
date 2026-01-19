@@ -1,0 +1,36 @@
+@host = http://localhost
+@port = 8000
+
+
+### obtener todas las cards
+GET {{host}}:{{port}}/card/
+
+### obtener  las cards por id
+GET {{host}}:{{port}}/card/6969fcf0292004523f8edce6
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTZkZGQ0MjA0NTZmYzI0MDUxZDliYzUiLCJyb2xlIjoidXNlciIsImV4cCI6MTc2ODgxNDk1NH0.m2Qdv3xJsmLdDw5P3d7A6hSa0nTT5CqTX0HimFyRCks
+### delete cards por id
+DELETE  {{host}}:{{port}}/card/6969fcf0292004523f8edce8
+
+### insertar card 
+POST {{host}}:{{port}}/card/
+Content-Type: application/json
+
+{
+  "title": "Card de prueba para insert/delete",
+  "description": "Eliminar varias veces",
+  "status": "done",
+  "labels": ["test"],
+  "owner_id":"65a7f0a1f0a1f0a1f0a1f0a1"
+}
+
+### modify card 
+PUT  {{host}}:{{port}}/card/6969fcf0292004523f8edce7
+Content-Type: application/json
+
+{
+  "title": "Crud completo con users",
+  "description": "GET POST PUT DELETE y validacion de claves",
+  "status": "doing",
+  "labels": ["test"],
+  "owner_id":"65a7f0a1f0a1f0a1f0a1f0a1"
+}

@@ -1,0 +1,45 @@
+@host = http://localhost
+@port = 8000
+
+###get all users
+GET {{host}}:{{port}}/users
+
+###get users by id 
+GET {{host}}:{{port}}/users/6969fcf0292004523f8edce7
+
+
+###create user con hashed password 
+POST {{host}}:{{port}}/users
+Content-Type: application/json
+
+{
+    "email": "car.montironi@gmail.com",
+    "username": "car_86",
+    "role": "admin",
+    "is_active": true,
+    "password":"contraseña"
+}
+
+###delete user 
+DELETE {{host}}:{{port}}/users/696a303c413d75fe4584a585
+
+###update user 
+PUT  {{host}}:{{port}}/users/696ddd420456fc24051d9bc5
+Content-Type: application/json
+
+{
+    "email": "car.montironi@gmail.com",
+    "username": "car_8686",
+    "role": "admin",
+    "is_active": true
+
+}
+
+###login de usuarios AUTH 
+POST {{host}}:{{port}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "car.montironi@gmail.com",
+    "password":"contraseña"
+}
